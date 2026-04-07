@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chá de Fraldas — Theo Levi ✈️</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ========== RESET & BASE ========== */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#e8f4fd 0%,#dce9f7 50%,#e4f0fb 100%);min-height:100vh;padding:0 0 60px;}
+
+/* ========== CONFIG BANNER ========== */
+#config-banner{background:#fff3cd;border-bottom:2px solid #ffc107;padding:12px 20px;text-align:center;font-size:13px;color:#856404;font-weight:700;display:none;}
+#config-banner a{color:#0d6efd;text-decoration:underline;}
+
+/* ========== HERO ========== */
+.hero{position:relative;width:100%;height:130px;background:linear-gradient(180deg,#5bb8f5 0%,#b3d9f5 100%);overflow:hidden;}
+.cloud{position:absolute;background:rgba(255,255,255,.7);border-radius:50px;}
+.plane{position:absolute;animation:soar 8s ease-in-out infinite;}
+@keyframes soar{0%{left:5%;top:55px;}40%{left:55%;top:25px;}80%{left:80%;top:40px;}100%{left:5%;top:55px;}}
+.trail{position:absolute;top:62px;left:8%;width:60%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:fade 8s ease-in-out infinite;}
+@keyframes fade{0%,100%{opacity:0;}30%,70%{opacity:1;}}
+
+/* ========== CARD ========== */
+.card{background:#fff;max-width:580px;margin:0 auto;border-radius:0 0 28px 28px;padding:32px 24px 40px;box-shadow:0 12px 48px rgba(25,80,150,.13);}
+@media(min-width:620px){.card{border-radius:28px;margin-top:-30px;}}
+
+.stars{text-align:center;color:#f5a623;font-size:18px;letter-spacing:6px;margin-bottom:6px;}
+.eyebrow{text-align:center;font-size:11px;color:#5b9ec9;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:4px;}
+.main-title{font-family:'Pacifico',cursive;font-size:34px;color:#1a6fa0;text-align:center;line-height:1.1;margin-bottom:2px;}
+.baby-name{font-family:'Pacifico',cursive;font-size:56px;color:#2196f3;text-align:center;line-height:1;margin-bottom:8px;}
+
+.divider{display:flex;align-items:center;gap:12px;margin:16px 0;}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,#b3d9f5,transparent);}
+.divider-icon{font-size:22px;}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.info-box{background:#eaf5fd;border-radius:14px;padding:14px 10px;text-align:center;border:1.5px solid #c5e3f7;}
+.info-box.full{grid-column:1/-1;}
+.info-label{font-size:10px;color:#5b9ec9;text-transform:uppercase;letter-spacing:2px;font-weight:800;margin-bottom:4px;}
+.info-value{font-size:14px;color:#1a6fa0;font-weight:700;line-height:1.35;}
+
+.parents{text-align:center;font-size:15px;color:#3a7abf;margin:6px 0 20px;font-weight:600;line-height:1.8;}
+.parents strong{color:#1a6fa0;}
+
+/* ========== GIFT LIST ========== */
+.section-title{font-size:16px;font-weight:800;color:#1a6fa0;margin:22px 0 8px;display:flex;align-items:center;gap:8px;}
+.gift-stats{font-size:12px;color:#5b9ec9;margin-bottom:10px;font-weight:600;}
+.gift-stats span{color:#2196f3;font-weight:800;}
+
+.gift-list{display:flex;flex-direction:column;gap:7px;}
+.gift-item{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#f0f8ff;border-radius:12px;border:1px solid #c8e4f5;transition:all .25s;}
+.gift-item.taken{background:#e8f5e9;border-color:#a5d6a7;}
+.gift-item.loading-item{opacity:.6;pointer-events:none;}
+.gift-info{flex:1;min-width:0;}
+.gift-name{font-size:14px;color:#1a6fa0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gift-name.taken{color:#2e7d32;text-decoration:line-through;opacity:.75;}
+.gift-who{font-size:11px;color:#43a047;font-weight:700;margin-top:2px;}
+.gift-btn{background:#2196f3;color:#fff;border:none;border-radius:9px;padding:7px 16px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:'Nunito',sans-serif;transition:background .2s,transform .1s;flex-shrink:0;}
+.gift-btn:hover{background:#1976d2;}
+.gift-btn:active{transform:scale(.95);}
+.gift-btn.taken{background:#66bb6a;cursor:default;}
+.gift-btn:disabled{opacity:.6;cursor:wait;}
+
+/* ========== CONFIRM SECTION ========== */
+.confirm-section{margin-top:28px;background:linear-gradient(135deg,#eaf5fd,#ddf0ff);border-radius:18px;padding:24px;border:1.5px solid #b3d9f5;}
+.confirm-title{font-size:16px;font-weight:800;color:#1a6fa0;margin-bottom:18px;text-align:center;}
+.form-row{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px;}
+.form-group{margin-bottom:12px;}
+.form-group label{font-size:12px;color:#5b9ec9;font-weight:800;display:block;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;}
+.form-group input,.form-group select{width:100%;padding:11px 14px;border-radius:11px;border:1.5px solid #b3d9f5;font-size:14px;color:#1a6fa0;background:#fff;outline:none;font-family:'Nunito',sans-serif;transition:border .2s;}
+.form-group input:focus{border-color:#2196f3;box-shadow:0 0 0 3px rgba(33,150,243,.1);}
+.confirm-btn{width:100%;background:linear-gradient(135deg,#2196f3,#1565c0);color:#fff;border:none;border-radius:13px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .2s,transform .1s;letter-spacing:.3px;}
+.confirm-btn:hover{opacity:.92;}
+.confirm-btn:active{transform:scale(.98);}
+.confirm-btn:disabled{opacity:.6;cursor:wait;}
+
+/* ========== PRESENCES LIST ========== */
+.presences-section{margin-top:22px;}
+.presence-card{background:#f0f8ff;border-radius:11px;padding:11px 16px;margin-bottom:8px;border:1px solid #c8e4f5;display:flex;align-items:center;gap:10px;}
+.presence-avatar{width:36px;height:36px;border-radius:50%;background:#2196f3;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.presence-info strong{font-size:14px;color:#1a6fa0;font-weight:800;display:block;}
+.presence-info span{font-size:12px;color:#5b9ec9;}
+
+/* ========== ADMIN PANEL ========== */
+#admin-toggle{display:block;text-align:center;margin-top:32px;font-size:12px;color:#b0bec5;cursor:pointer;text-decoration:none;letter-spacing:.5px;}
+#admin-toggle:hover{color:#5b9ec9;}
+.admin-panel{margin-top:8px;background:#f8f9fa;border-radius:18px;border:1.5px solid #e0e0e0;overflow:hidden;}
+.admin-header{background:#1a6fa0;padding:18px 20px;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;}
+.admin-body{padding:20px;}
+.admin-login{display:flex;gap:10px;margin-bottom:20px;}
+.admin-login input{flex:1;padding:10px 14px;border-radius:10px;border:1.5px solid #dee2e6;font-size:14px;font-family:'Nunito',sans-serif;outline:none;}
+.admin-login input:focus{border-color:#1a6fa0;}
+.admin-login button{background:#1a6fa0;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;}
+.admin-login button:hover{background:#155a8a;}
+.admin-error{color:#d32f2f;font-size:13px;margin-top:6px;font-weight:700;display:none;}
+.admin-content{display:none;}
+.admin-content.visible{display:block;}
+.admin-section-title{font-size:14px;font-weight:800;color:#1a6fa0;margin:16px 0 10px;border-bottom:1px solid #e0e0e0;padding-bottom:6px;}
+.admin-gift-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:#fff;border-radius:10px;border:1px solid #e0e0e0;margin-bottom:6px;font-size:13px;}
+.admin-gift-item.taken{border-color:#a5d6a7;background:#f1fdf3;}
+.admin-gift-name{flex:1;color:#333;font-weight:600;}
+.admin-gift-who{font-size:12px;color:#43a047;font-weight:700;}
+.unlock-btn{background:#ff7043;color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;flex-shrink:0;}
+.unlock-btn:hover{background:#e64a19;}
+.admin-presence-item{display:flex;justify-content:space-between;padding:8px 12px;background:#fff;border-radius:10px;border:1px solid #e0e0e0;margin-bottom:6px;font-size:13px;color:#333;}
+.admin-presence-item strong{color:#1a6fa0;}
+.admin-empty{font-size:13px;color:#999;text-align:center;padding:12px;font-style:italic;}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.admin-stat{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:10px;text-align:center;}
+.admin-stat-num{font-size:22px;font-weight:800;color:#1a6fa0;}
+.admin-stat-lbl{font-size:11px;color:#999;font-weight:600;}
+
+/* ========== LOADING OVERLAY ========== */
+#loading{position:fixed;inset:0;background:rgba(232,244,253,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:14px;}
+.spinner{width:42px;height:42px;border:4px solid #b3d9f5;border-top-color:#2196f3;border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#loading p{font-size:14px;color:#1a6fa0;font-weight:700;}
+
+/* ========== TOAST ========== */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a6fa0;color:#fff;padding:13px 28px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;transition:all .35s;pointer-events:none;z-index:9999;white-space:nowrap;max-width:90vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.error{background:#d32f2f;}
+.toast.success{background:#2e7d32;}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:400px){
+  .baby-name{font-size:44px;}
+  .main-title{font-size:28px;}
+  .card{padding:24px 16px 32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- CONFIG BANNER (aparece se não configurado) -->
+<div id="config-banner">
+  ⚠️ Configure o Supabase antes de publicar. <a href="#" onclick="alert('Verifique as variáveis SUPABASE_URL e SUPABASE_KEY no início do script.')">Ver instruções</a>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Carregando o convite... ✈️</p>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="cloud" style="width:70px;height:32px;top:18px;left:10%;"></div>
+  <div class="cloud" style="width:45px;height:22px;top:40px;left:20%;opacity:.5;"></div>
+  <div class="cloud" style="width:80px;height:36px;top:14px;right:12%;"></div>
+  <div class="cloud" style="width:50px;height:24px;top:50px;right:28%;opacity:.55;"></div>
+  <div class="trail"></div>
+  <svg class="plane" width="52" height="32" viewBox="0 0 52 32" fill="none">
+    <ellipse cx="24" cy="18" rx="21" ry="9" fill="#1a6fa0"/>
+    <polygon points="45,18 52,13 52,23" fill="#0d47a1"/>
+    <polygon points="16,9 28,9 24,1" fill="#2196f3"/>
+    <polygon points="16,27 28,27 24,35" fill="#5b9ec9" opacity=".75"/>
+    <rect x="2" y="15" width="10" height="6" rx="3" fill="#bbdefb"/>
+    <circle cx="9" cy="18" r="2.5" fill="#fff" opacity=".6"/>
+    <circle cx="15" cy="18" r="2.5" fill="#fff" opacity=".5"/>
+    <circle cx="21" cy="18" r="2.5" fill="#fff" opacity=".4"/>
+  </svg>
+</div>
+
+<!-- MAIN CARD -->
+<div class="card">
+  <div class="stars">✦ ✦ ✦</div>
+  <div class="eyebrow">você está convidado para o</div>
+  <div class="main-title">Chá de Fraldas</div>
+  <div class="baby-name">Theo Levi</div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">✈️</div><div class="divider-line"></div></div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="info-label">📅 Data</div>
+      <div class="info-value">27 de Junho<br>de 2026</div>
+    </div>
+    <div class="info-box">
+      <div class="info-label">🕓 Hora</div>
+      <div class="info-value">16h00</div>
+    </div>
+    <div class="info-box full">
+      <div class="info-label">📍 Local</div>
+      <div class="info-value">Rua Capim Macio, 90 — Bairro Guarapes</div>
+    </div>
+  </div>
+
+  <div class="parents">Com muito amor,<br><strong>Luanderson</strong> &amp; <strong>Thaina</strong> 💙</div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-icon">🎁</div><div class="divider-line"></div></div>
+
+  <!-- GIFT LIST -->
+  <div class="section-title">🎀 Lista de Presentes</div>
+  <div class="gift-stats" id="gift-stats">Carregando...</div>
+  <div class="gift-list" id="gift-list">
+    <div style="text-align:center;padding:20px;color:#5b9ec9;font-size:14px;">Carregando lista...</div>
+  </div>
+
+  <!-- CONFIRM PRESENCE -->
+  <div class="divider" style="margin-top:28px;"><div class="divider-line"></div><div class="divider-icon">💌</div><div class="divider-line"></div></div>
+  <div class="confirm-section">
+    <div class="confirm-title">✈️ Confirmar Presença</div>
+    <div class="form-group">
+      <label>Seu nome completo</label>
+      <input type="text" id="conf-name" placeholder="Ex: Maria Silva"/>
+    </div>
+    <div class="form-group">
+      <label>Quantas pessoas virão?</label>
+      <input type="number" id="conf-qty" placeholder="Ex: 2" min="1" max="20" value="1"/>
+    </div>
+    <button class="confirm-btn" id="confirm-btn" onclick="confirmPresence()">Confirmar presença ✈️</button>
+  </div>
+
+  <!-- PRESENCES LIST -->
+  <div id="presences-section" class="presences-section" style="display:none;">
+    <div class="section-title">👥 Presenças Confirmadas</div>
+    <div id="presences-list"></div>
+  </div>
+
+  <!-- ADMIN TOGGLE -->
+  <a href="#" id="admin-toggle" onclick="toggleAdmin(event)">⚙️ Área administrativa</a>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-panel" id="admin-panel" style="display:none;">
+    <div class="admin-header">🔐 Painel Admin — Chá do Theo Levi</div>
+    <div class="admin-body">
+      <!-- LOGIN -->
+      <div id="admin-login-area">
+        <div style="font-size:13px;color:#666;margin-bottom:10px;font-weight:600;">Digite a senha de administrador:</div>
+        <div class="admin-login">
+          <input type="password" id="admin-pass" placeholder="Senha admin..." onkeydown="if(event.key==='Enter')adminLogin()"/>
+          <button onclick="adminLogin()">Entrar</button>
+        </div>
+        <div class="admin-error" id="admin-error">Senha incorreta. Tente novamente.</div>
+      </div>
+
+      <!-- CONTENT (after login) -->
+      <div class="admin-content" id="admin-content">
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-num" id="adm-total-gifts">-</div><div class="admin-stat-lbl">Presentes</div></div>
+          <div class="admin-stat"><div class="admin-stat-num" id="adm-taken-gifts">-</div><div class="admin-stat-lbl">Escolhidos</div></div>
+          <div class="admin-stat"><div class="admin-stat-num" id="adm-presences">-</div><div class="admin-stat-lbl">Confirmados</div></div>
+        </div>
+
+        <div class="admin-section-title">🎁 Gerenciar Presentes</div>
+        <div id="admin-gifts-list"></div>
+
+        <div class="admin-section-title">👥 Presenças Confirmadas</div>
+        <div id="admin-presences-list"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end card -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — Supabase
+   ============================================================ */
+const SUPABASE_URL     = 'https://uygonnewcmuceoyndrus.supabase.co';
+const SUPABASE_KEY     = 'sb_publishable_NF9FyZ1D8EOLVeU9C1991w_3SjCDXjb';
+const ADMIN_PASSWORD   = 'theo2026admin';                      // ← mude para sua senha
+/* ============================================================
+   Estrutura esperada no Supabase:
+   Tabela: "convite"  (RLS desativado ou policy pública)
+   Colunas:
+     id        int8  primary key default 1  (apenas 1 linha)
+     gifts     jsonb default '{}'
+     presences jsonb default '[]'
+   ============================================================ */
+
+const HEADERS = {
+  'Content-Type': 'application/json',
+  'apikey': SUPABASE_KEY,
+  'Authorization': `Bearer ${SUPABASE_KEY}`,
+  'Prefer': 'return=representation'
+};
+
+const GIFT_ITEMS = [
+  "Fralda P + Lenço","Fralda P + Lenço","Fralda P + Lenço","Fralda P + Lenço","Fralda P + Lenço","Fralda P + Lenço","Fralda P + Lenço",
+  "Fralda P + Roupinha","Fralda P + Roupinha","Fralda P + Roupinha","Fralda P + Roupinha","Fralda P + Roupinha",
+  "Fralda M + Shampoo","Fralda M + Shampoo","Fralda M + Shampoo","Fralda M + Shampoo","Fralda M + Shampoo","Fralda M + Shampoo",
+  "Fralda M + Condicionador","Fralda M + Condicionador","Fralda M + Condicionador","Fralda M + Condicionador","Fralda M + Condicionador",
+  "Fralda M + Perfume","Fralda M + Perfume","Fralda M + Perfume","Fralda M + Perfume","Fralda M + Perfume",
+  "Fralda G + Perfume","Fralda G + Perfume","Fralda G + Perfume","Fralda G + Perfume","Fralda G + Perfume",
+  "Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido",
+  "Fralda G + Roupinha","Fralda G + Roupinha","Fralda G + Roupinha","Fralda G + Roupinha","Fralda G + Roupinha",
+  "Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido","Fralda G + Sabonete Líquido"
+];
+
+let state = { gifts: {}, presences: [] };
+let adminLoggedIn = false;
+let isConfigured = false;
+
+/* ---- TOAST ---- */
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' '+type : '');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.className = 'toast', 3200);
+}
+
+/* ---- CHECK CONFIG ---- */
+function checkConfig() {
+  isConfigured = SUPABASE_URL.startsWith('https://') && SUPABASE_KEY.length > 10;
+  if (!isConfigured) document.getElementById('config-banner').style.display = 'block';
+}
+
+/* ---- FETCH STATE ---- */
+async function fetchState() {
+  if (!isConfigured) {
+    document.getElementById('loading').style.display = 'none';
+    render();
+    return;
+  }
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/convite?id=eq.1&select=gifts,presences`, {
+      headers: HEADERS
+    });
+    if (!res.ok) throw new Error('fetch error');
+    const rows = await res.json();
+    if (rows && rows.length > 0) {
+      state.gifts     = rows[0].gifts     || {};
+      state.presences = rows[0].presences || [];
+    } else {
+      // Cria a linha inicial se não existir
+      await fetch(`${SUPABASE_URL}/rest/v1/convite`, {
+        method: 'POST',
+        headers: HEADERS,
+        body: JSON.stringify({ id: 1, gifts: {}, presences: [] })
+      });
+    }
+  } catch(e) {
+    showToast('Erro ao carregar dados. Tente recarregar.', 'error');
+  }
+  document.getElementById('loading').style.display = 'none';
+  render();
+}
+
+/* ---- SAVE STATE ---- */
+async function saveState() {
+  if (!isConfigured) return true;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/convite?id=eq.1`, {
+      method: 'PATCH',
+      headers: HEADERS,
+      body: JSON.stringify({ gifts: state.gifts, presences: state.presences })
+    });
+    return res.ok;
+  } catch(e) {
+    return false;
+  }
+}
+
+/* ---- RENDER GIFTS ---- */
+function render() {
+  renderGifts();
+  renderPresences();
+  if (adminLoggedIn) renderAdmin();
+}
+
+function renderGifts() {
+  const list = document.getElementById('gift-list');
+  const stats = document.getElementById('gift-stats');
+  const taken = Object.keys(state.gifts).length;
+  const total = GIFT_ITEMS.length;
+  stats.innerHTML = `<span>${taken}</span> de <span>${total}</span> presentes já escolhidos`;
+
+  list.innerHTML = '';
+  GIFT_ITEMS.forEach((item, i) => {
+    const who = state.gifts[i];
+    const div = document.createElement('div');
+    div.className = 'gift-item' + (who ? ' taken' : '');
+    div.id = 'gift-' + i;
+    div.innerHTML = `
+      <div class="gift-info">
+        <div class="gift-name${who ? ' taken' : ''}">${item}</div>
+        ${who ? `<div class="gift-who">✓ Escolhido por ${who}</div>` : ''}
+      </div>
+      ${who
+        ? `<button class="gift-btn taken" disabled>Escolhido ✓</button>`
+        : `<button class="gift-btn" onclick="chooseGift(${i})">Escolher</button>`
+      }`;
+    list.appendChild(div);
+  });
+}
+
+function renderPresences() {
+  const sec = document.getElementById('presences-section');
+  const list = document.getElementById('presences-list');
+  if (!state.presences.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  list.innerHTML = '';
+  state.presences.forEach(p => {
+    const initials = p.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+    const d = document.createElement('div');
+    d.className = 'presence-card';
+    d.innerHTML = `
+      <div class="presence-avatar">${initials}</div>
+      <div class="presence-info">
+        <strong>${p.name}</strong>
+        <span>${p.qty} pessoa(s) confirmada(s)</span>
+      </div>`;
+    list.appendChild(d);
+  });
+}
+
+/* ---- CHOOSE GIFT ---- */
+async function chooseGift(idx) {
+  const name = prompt('Qual é o seu nome para reservar este presente?');
+  if (!name || !name.trim()) return;
+
+  // Lock UI
+  const btn = document.querySelector(`#gift-${idx} .gift-btn`);
+  if (btn) { btn.disabled = true; btn.textContent = 'Salvando...'; }
+
+  state.gifts[idx] = name.trim();
+  const ok = await saveState();
+  if (ok) {
+    render();
+    showToast(`Presente reservado por ${name.trim()}! 🎁`, 'success');
+  } else {
+    delete state.gifts[idx];
+    render();
+    showToast('Erro ao salvar. Tente novamente.', 'error');
+  }
+}
+
+/* ---- CONFIRM PRESENCE ---- */
+async function confirmPresence() {
+  const name = document.getElementById('conf-name').value.trim();
+  const qty = parseInt(document.getElementById('conf-qty').value) || 1;
+  if (!name) { showToast('Por favor, informe seu nome!', 'error'); return; }
+
+  const btn = document.getElementById('confirm-btn');
+  btn.disabled = true; btn.textContent = 'Salvando...';
+
+  // Check duplicate
+  if (state.presences.find(p => p.name.toLowerCase() === name.toLowerCase())) {
+    showToast('Você já confirmou sua presença!', 'error');
+    btn.disabled = false; btn.textContent = 'Confirmar presença ✈️';
+    return;
+  }
+
+  state.presences.push({ name, qty });
+  const ok = await saveState();
+  if (ok) {
+    document.getElementById('conf-name').value = '';
+    document.getElementById('conf-qty').value = '1';
+    render();
+    showToast(`Presença confirmada! Te esperamos, ${name}! 💙`, 'success');
+  } else {
+    state.presences.pop();
+    showToast('Erro ao salvar. Tente novamente.', 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Confirmar presença ✈️';
+}
+
+/* ---- ADMIN ---- */
+function toggleAdmin(e) {
+  e.preventDefault();
+  const panel = document.getElementById('admin-panel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function adminLogin() {
+  const pass = document.getElementById('admin-pass').value;
+  if (pass === ADMIN_PASSWORD) {
+    adminLoggedIn = true;
+    document.getElementById('admin-login-area').style.display = 'none';
+    document.getElementById('admin-content').classList.add('visible');
+    renderAdmin();
+  } else {
+    document.getElementById('admin-error').style.display = 'block';
+    document.getElementById('admin-pass').value = '';
+  }
+}
+
+function renderAdmin() {
+  const total = GIFT_ITEMS.length;
+  const taken = Object.keys(state.gifts).length;
+  document.getElementById('adm-total-gifts').textContent = total;
+  document.getElementById('adm-taken-gifts').textContent = taken;
+  document.getElementById('adm-presences').textContent = state.presences.length;
+
+  // Gifts
+  const gl = document.getElementById('admin-gifts-list');
+  gl.innerHTML = '';
+  GIFT_ITEMS.forEach((item, i) => {
+    const who = state.gifts[i];
+    const d = document.createElement('div');
+    d.className = 'admin-gift-item' + (who ? ' taken' : '');
+    d.innerHTML = `
+      <div class="admin-gift-name">${i+1}. ${item}</div>
+      ${who ? `<div class="admin-gift-who">✓ ${who}</div>` : '<div style="font-size:12px;color:#999;">Disponível</div>'}
+      ${who ? `<button class="unlock-btn" onclick="unlockGift(${i})">Liberar</button>` : ''}`;
+    gl.appendChild(d);
+  });
+
+  // Presences
+  const pl = document.getElementById('admin-presences-list');
+  pl.innerHTML = '';
+  if (!state.presences.length) {
+    pl.innerHTML = '<div class="admin-empty">Nenhuma presença confirmada ainda.</div>';
+    return;
+  }
+  state.presences.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'admin-presence-item';
+    d.innerHTML = `<strong>${p.name}</strong><span>${p.qty} pessoa(s)</span>`;
+    pl.appendChild(d);
+  });
+}
+
+async function unlockGift(idx) {
+  if (!confirm(`Liberar o presente "${GIFT_ITEMS[idx]}" de ${state.gifts[idx]}?`)) return;
+  const who = state.gifts[idx];
+  delete state.gifts[idx];
+  const ok = await saveState();
+  if (ok) {
+    render();
+    showToast(`Presente liberado com sucesso! 🔓`, 'success');
+  } else {
+    state.gifts[idx] = who;
+    showToast('Erro ao liberar. Tente novamente.', 'error');
+  }
+}
+
+/* ---- INIT ---- */
+checkConfig();
+fetchState();
+
+/* Auto-refresh a cada 30s para ver novos presentes */
+setInterval(async () => {
+  if (!isConfigured) return;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/convite?id=eq.1&select=gifts,presences`, {
+      headers: HEADERS
+    });
+    if (res.ok) {
+      const rows = await res.json();
+      if (rows && rows.length > 0) {
+        state.gifts     = rows[0].gifts     || {};
+        state.presences = rows[0].presences || [];
+        render();
+      }
+    }
+  } catch(e) {}
+}, 30000);
+</script>
+</body>
+</html>
